@@ -41,7 +41,7 @@
       <div slot="title" class="header-title">
         <span>{{ dialogTitle }}</span>
       </div>
-      <span v-html="dialogContent">{{ dialogContent }}</span>
+      <span v-html="dialogContent"></span>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="dialogVisible = false"
           >确 定</el-button
@@ -120,8 +120,9 @@
 </template>
 
 <script>
+import DOMPurify from 'dompurify'
 export default {
-  name: 'notice',
+  name: 'NoticeView',
   data() {
     return {
       role: this.$store.state.role,
@@ -181,7 +182,7 @@ export default {
       this.dialogVisible = true
       let dialogContent = await this.notice.filter(item => item.id === id)[0].noticeContent
       let dialogTitle = await this.notice.filter(item => item.id === id)[0].noticeName
-      this.dialogContent = dialogContent
+      this.dialogContent = DOMPurify.sanitize(dialogContent)
       this.dialogTitle = dialogTitle
     },
     handleOpenDelete(id, name) {

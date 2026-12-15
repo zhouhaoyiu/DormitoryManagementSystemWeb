@@ -413,6 +413,21 @@ export default {
   mounted() {
     this.handleMounted()
   },
+  watch: {
+    addRole: {
+      immediate: true,
+      handler(role) {
+        if (role == '0') this.addBuildId = 'All'
+      }
+    },
+    allAdmin: {
+      immediate: true,
+      handler(rows) {
+        this.displayInfo = rows
+        this.saveList = rows
+      }
+    }
+  },
   computed: {
     // change(){
     //   console.log('change')
@@ -421,9 +436,6 @@ export default {
     selectshow() {
       // console.log(typeof this.addRole,this.addRole)
       if (this.addRole == '0') {
-        // this.addBuildId='全体宿舍';
-        this.addBuildId = 'All'
-        console.log('addBuildId:' + this.addBuildId)
         return false
       } else {
         return true
@@ -447,15 +459,13 @@ export default {
     },
 
     allAdmin() {
-      let table = [...this.admin, ...this.houseParent]
+      const table = [...this.admin, ...this.houseParent].map(row => ({ ...row }))
       for (let v of table) {
         if (v.role === 0) {
           v.trueRole = '系统管理员'
           v.buildId = '全体宿舍'
         } else if (v.role === 1) { v.trueRole = '宿舍管理员' }
       }
-      this.displayInfo = table
-      this.saveList = table
       return table
     },
     dateNow() {
