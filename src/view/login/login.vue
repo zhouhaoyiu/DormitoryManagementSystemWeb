@@ -14,7 +14,7 @@
 
 <script>
 export default {
-  name: 'login',
+  name: 'LoginView',
   data() {
     return {
       username: '',

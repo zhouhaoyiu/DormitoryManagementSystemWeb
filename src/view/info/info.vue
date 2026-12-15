@@ -10,7 +10,7 @@
           alt=""
         />
       </div>
-      <div class="headInfo">
+      <div v-if="formData.length >= 4" class="headInfo">
         <div class="trueName">
           <div>{{ formData[3].value }}</div>
         </div>
@@ -34,7 +34,7 @@
 
 <script>
 export default {
-  name: 'info',
+  name: 'InfoView',
   data() {
     return {
       role: this.$store.state.role,
@@ -166,6 +166,7 @@ export default {
           }
         ]
       }
+      return []
     }
   }
 

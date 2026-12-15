@@ -22,7 +22,7 @@
 import sideBar from '../../components/sideBar.vue'
 import topBar from '../../components/topBar.vue'
 export default {
-  name: 'index',
+  name: 'IndexView',
   data() {
     return {
       imgList: [
